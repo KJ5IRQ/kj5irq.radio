@@ -25,10 +25,10 @@ I run the integrations around it, including AP automation. When a vendor's work 
 
 Training and governance are part of the same job. Least privilege, documented integrations, change communication that finance and warehouse can actually follow.
 
-## The AI layer
+## AI and SDF
 
-I have been experimenting with governed, read-only AI access to NetSuite: tool-based interfaces that let a model query ERP data without ever being given write authority. Read-only against production and sandbox alike, and the model does not get the keys.
+I use AI with NetSuite every day, along with SDF, the SuiteCloud Development Framework. SDF is NetSuite’s own way to build customizations as files, check them against an account, and deploy them. The AI side started as an experiment. Now it’s how I work.
 
 ## What I will not publish
 
-This is a production ERP. There is no public repo. The public proof of the same pattern is [the AllStar toolchain](/projects/allstar-toolchain/).
+This is a production ERP. There is no public repo. For code you can read, start with [the AllStar toolchain](/projects/allstar-toolchain/).

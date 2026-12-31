@@ -42,7 +42,7 @@ The API is the only piece that talks to Asterisk. The MCP server and the panel a
 - Keys that can look, act, or both, with rate limits and a record of every operation
 - A check before each link or announcement. By default it refuses if the node is busy, or if it can’t tell
 
-Touch-tones and macros are switched off. [The command that said identify](/notes/identify/) explains why.
+Touch-tones and macros are switched off.
 
 ## Limitations
 

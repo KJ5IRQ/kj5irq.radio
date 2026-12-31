@@ -26,13 +26,10 @@ const picks = ['AllStar node toolchain', 'ASL Node Panel', 'MultiviewGrid', 'bra
 const hasJournal = (await getJournal()).length > 0;
 const onBench = bench.filter((b) => !b.journal || hasJournal).slice(0, 3);
 
-const notes = [
-  { title: 'The command that said identify', date: '2026-09-19', href: '/notes/identify/', summary: 'Four months of a command doing the wrong thing' },
-];
-
 const station = [
   { label: 'Callsign', value: site.callsign },
   { label: 'Node', value: 'AllStarLink 637050' },
+  { label: 'Radio', value: 'A small one, for around the house' },
   { label: 'Modes', value: 'AllStarLink, EchoLink' },
   { label: 'Software', value: 'ASL3 on Asterisk 22' },
   { label: 'App', value: 'QSO One' },
@@ -52,7 +49,7 @@ const station = [
 
 <article class="f" id="work"><div class="fc"><div class="fw"><h2>Following it upstream</h2>
 <WorkDrawing />
-<div class="fx"><aside><p><a href="/projects/netsuite-oneworld/">More on the ERP</a></p><p><a href="https://www.linkedin.com/in/kj5irq">Résumé on LinkedIn</a></p></aside><div class="cols"><p>I’m an Army veteran. I served in Iraq with the 82nd Airborne.</p><p>In business systems, I started in warehouse operations. I learned the systems that ran the place and kept following them upstream until I owned the ERP. Today that’s NetSuite OneWorld, for a company with dozens of subsidiaries.</p><p>I didn’t choose the platform. I inherited it. The job covers the configuration, the scripts, the integrations, and the people who have to live in it. Changes go through the sandbox before they touch production.</p><p>When something looks wrong, I start with the records. They usually tell me where the process went wrong.</p></div></div></div></div></article>
+<div class="fx"><aside><p><a href="/projects/netsuite-oneworld/">More on the ERP</a></p><p><a href="https://www.linkedin.com/in/kj5irq">Résumé on LinkedIn</a></p></aside><div class="cols"><p>I’m an Army veteran. I served in Iraq with the 82nd Airborne.</p><p>In business systems, I started in warehouse operations. I learned the systems that ran the place and kept following them upstream until I owned the ERP. Today that’s NetSuite OneWorld, across a group of companies.</p><p>I didn’t choose the platform. I inherited it. The job covers the configuration, the scripts, the integrations, and the people who have to live in it. Changes go through the sandbox before they touch production.</p><p>I use AI and SDF, NetSuite’s own development framework, every day. When something breaks, I look for the root. Fix that, and it stays fixed.</p></div></div></div></div></article>
 
 <article class="f" id="radio"><div class="fc"><div class="fw"><h2>I connected AI to my radio.<br>Then I went back to doing it myself.</h2>
 <RadioDrawing />
@@ -62,6 +59,6 @@ const station = [
 <section id="homelab"><h2>The closet</h2><p>A Proxmox box at home hosts the radio tools, a weather bot, home automation and the agents. When something breaks at two in the morning, it breaks there. <a href="/projects/homelab/">What it taught me</a></p></section></div>
 
 <div class="rule"></div><div class="two"><section id="projects"><h2>Selected projects</h2><EntryList entries={picks} /><p class="more"><a href="/projects/">All {projects.length} projects</a></p></section>
-<section id="recordings"><h2>Recordings and notes</h2><EntryList entries={[...talks, ...notes]} /></section></div>
+<section id="recordings"><h2>Recordings</h2><EntryList entries={talks} /></section></div>
 </main>
 </SiteLayout>
