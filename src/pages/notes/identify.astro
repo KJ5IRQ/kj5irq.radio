@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="The command that said identify, KJ5IRQ"
+  description="For four months a command on my radio node said identify and did something else. What it did, and what changed."
+>
+<h1>The command that said identify</h1><p class="now">19 September 2026</p><p class="lede">For four months my radio software had a command called identify. It never identified anything.</p>
+<section class="row"><h2>May</h2><div><p>I added it with three others: time, status and version. Each one was supposed to make the station say something. My release notes said they were confirmed working.</p></div></section>
+<section class="row"><h2>September</h2><div><p>I checked them against the source code of app_rpt, the program that runs the node. They were control codes, not announcements.</p><table><thead><tr><th scope="col">Command</th><th scope="col">Sent</th><th scope="col">What it did</th></tr></thead><tbody><tr><th scope="row">Identify</th><td data-l="Sent">cop 10</td><td data-l="What it did:">Turned off the autopatch, the feature that places phone calls</td></tr><tr><th scope="row">Time</th><td data-l="Sent">cop 12</td><td data-l="What it did:">Turned off linking commands</td></tr><tr><th scope="row">Status</th><td data-l="Sent">cop 13</td><td data-l="What it did:">Read out the control state</td></tr><tr><th scope="row">Version</th><td data-l="Sent">cop 14</td><td data-l="What it did:">Nothing</td></tr></tbody></table><p>Identify and time changed settings on the node, and the changes stuck until the next restart or reload. So a node that looks fine today may still have been hit.</p><p>Touch-tones and macros had never worked at all. The software sent commands the node ignored, didn’t read the reply, and reported success.</p></div></section>
+<section class="row"><h2>What changed</h2><div><p>Identify now identifies. Touch-tones and macros are switched off, because the versions that do work can run anything in the node’s own configuration. The project got its first tests, 39 of them.</p><p>And the software reads the reply now. If the node refuses a command, it says so.</p><p><a href="https://github.com/KJ5IRQ/asl3-api/blob/main/CHANGELOG.md">The full changelog</a></p></div></section>
+</SiteLayout>

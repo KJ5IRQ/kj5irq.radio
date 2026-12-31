@@ -1,0 +1,20 @@
+---
+/* A list with leader dots. A fact with a link gets one. */
+interface Props {
+  facts: { label: string; value: string; href?: string }[];
+  class?: string;
+}
+const { facts, class: extra } = Astro.props;
+---
+
+<dl class:list={['st', extra]}>
+  {
+    facts.map((f) => (
+      <div>
+        <dt>{f.label}</dt>
+        <dd class="dots" aria-hidden="true" />
+        <dd>{f.href ? <a href={f.href}>{f.value}</a> : f.value}</dd>
+      </div>
+    ))
+  }
+</dl>

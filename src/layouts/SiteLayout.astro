@@ -1,0 +1,100 @@
+---
+import '../styles/site.css';
+import SiteNav from '../components/SiteNav.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /* The home page puts the menu inside its masthead and brings its own <main>. */
+  home?: boolean;
+}
+
+const {
+  title = site.defaultTitle,
+  description = site.defaultDescription,
+  noindex = false,
+  home = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const year = new Date().getFullYear();
+const person = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.callsign,
+  url: site.url,
+  jobTitle: 'NetSuite administrator',
+  sameAs: [site.linkedin, site.github, site.qrz],
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.callsign} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KJ5IRQ, Joshua W. Ford, with the callsign in Morse code" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      // The reader's choice of lights, applied before anything is drawn.
+      try {
+        const m = localStorage.getItem('mode');
+        if (m === 'day' || m === 'night') document.documentElement.dataset.mode = m;
+      } catch {}
+    </script>
+    {home && <script is:inline type="application/ld+json" set:html={person} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {
+      home ? (
+        <slot />
+      ) : (
+        <Fragment>
+          <header class="top">
+            <SiteNav />
+          </header>
+          <main id="main" tabindex="-1" class="pg">
+            <slot />
+          </main>
+        </Fragment>
+      )
+    }
+    <footer id="contact">
+      <div>
+        <p class="w">Write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>
+          On the air, I use QSO One more than my own node, 637050. The résumé is on <a href={site.linkedin}>LinkedIn</a>, the code is on <a href={site.github}>GitHub</a>, and the callsign checks out on <a href={site.qrz}>QRZ</a>.
+        </p>
+      </div>
+      <div class="co" id="colophon">
+        <img src="/mark.png" width="322" height="448" alt="Skull and radio tower mark" />
+        <div>
+          <h2>Colophon</h2>
+          <p>
+            {home && 'The bars under the callsign are Morse code. They spell it. '}Set in Cheltenham and Schola. The maroon is from my beret. © {year} {site.name}. All rights reserved. <a href="/privacy/">Privacy</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

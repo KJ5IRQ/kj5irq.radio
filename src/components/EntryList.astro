@@ -1,0 +1,18 @@
+---
+import type { Entry } from '../data/entries';
+
+interface Props {
+  entries: Pick<Entry, 'title' | 'date' | 'href' | 'summary'>[];
+}
+---
+
+<ul class="ls">
+  {
+    Astro.props.entries.map((e) => (
+      <li>
+        <a href={e.href}><b>{e.title}</b><span class="dots" /><time datetime={e.date}>{e.date}</time></a>
+        <p>{e.summary}</p>
+      </li>
+    ))
+  }
+</ul>

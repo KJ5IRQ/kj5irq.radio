@@ -1,123 +1,19 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import StationFacts from '../components/StationFacts.astro';
-import { site } from '../data/site';
+import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<BaseLayout
-  title={`${site.callsign} · ${site.name}, amateur radio`}
-  description="KJ5IRQ is Joshua Ford's amateur radio station in Texas: AllStarLink, EchoLink, and the tooling that automates the node."
+<SiteLayout
+  title="What the AI agent could and couldn’t do on my radio node, KJ5IRQ"
+  description="I gave an AI agent nine tools on my AllStarLink node, then stopped using it. What it could do, what could reach the air, and why I quit."
 >
-  <article>
-    <header class="radio-head">
-      <div class="station-plate">
-        <img class="station-mark" src="/mark-224.png" alt="" width="112" height="112" />
-        <div class="station-id">
-          <p class="label">Aerial</p>
-          <h1 class="callsign-display">{site.callsign}</h1>
-          <p class="page-dek">Amateur radio station of Joshua Ford, Texas.</p>
-        </div>
-      </div>
-    </header>
-
-    <section class="radio-section">
-      <h2 class="meta section-heading">Station facts</h2>
-      <StationFacts />
-    </section>
-
-    <section class="radio-section prose">
-      <h2 class="meta section-heading">For the non-hams</h2>
-      <p>
-        Amateur radio is a licensed hobby where people build and operate their own communication
-        systems: voice, data, and everything in between, no carrier or account required. It is the
-        original decentralized network.
-      </p>
-      <p>
-        My corner of it leans toward the networked modes. AllStarLink connects radio nodes over
-        the internet, which means my node is both a radio and a Linux service. That overlap is
-        where most of my projects come from.
-      </p>
-    </section>
-
-    <section class="radio-section prose">
-      <h2 class="meta section-heading">The node</h2>
-      <p>
-        I run an AllStarLink node, and because it is also a computer, it has grown a REST API, an
-        MCP server for AI agents, and a browser control panel. The full story is in
-        <a href="/projects/allstar-toolchain/">the AllStar node toolchain</a> write-up.
-      </p>
-      <p>
-        Looking for me on the air or want node details? Check
-        <a href={site.qrz} rel="noopener">QRZ</a> or just
-        <a href={`mailto:${site.email}`}>email me</a>.
-      </p>
-    </section>
-
-    <section class="radio-section prose">
-      <h2 class="meta section-heading">Recorded nets</h2>
-      <p>
-        Appearances on the Absolute Tech Net, with their dates and recording links, are on
-        <a href="/talks/">the recorded nets page</a>.
-      </p>
-    </section>
-
-    <p class="meta sign-off">73 de {site.callsign}</p>
-  </article>
-</BaseLayout>
-
-<style>
-  .radio-head {
-    padding-block: var(--space-8) var(--space-6);
-  }
-
-  /* The station plate: the one place the mark is large enough to actually
-     read, so the page that is about the station is where it belongs. */
-  .station-plate {
-    display: flex;
-    align-items: center;
-    gap: var(--space-6);
-  }
-
-  .station-mark {
-    width: 112px;
-    height: 112px;
-    flex: none;
-  }
-
-  [data-theme='dark'] .station-mark {
-    filter: invert(1);
-  }
-
-  .callsign-display {
-    font-size: var(--size-display);
-    letter-spacing: 0.02em;
-  }
-
-  .page-dek {
-    margin-top: var(--space-4);
-    color: var(--muted);
-    font-size: var(--size-h3);
-  }
-
-  .radio-section {
-    padding-block: var(--space-6);
-  }
-
-  .section-heading {
-    color: var(--accent);
-    letter-spacing: 0.12em;
-    margin-bottom: var(--space-5);
-  }
-
-  .sign-off {
-    padding-block: var(--space-7);
-  }
-
-  @media (max-width: 560px) {
-    .station-plate {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-5);
-    }
-  }
-</style>
+<h1>What the agent could and couldn’t do</h1><p class="now">Set aside. Code checked December 2026</p><p class="lede">I gave an AI agent nine tools on my AllStarLink node. It worked, and I stopped using it. This is what it could do and where the limits were.</p>
+<section class="row"><h2>Why I stopped</h2><div><p>Asking the agent and waiting for it took longer than pulling it up and doing it myself.</p></div></section>
+<section class="row"><h2>It could look</h2><div><ul><li>Check that the service is up</li><li>See whether the node is busy and who it’s linked to</li><li>Look up another node in the directory</li><li>List what was done recently</li><li>Check how one request turned out</li></ul></div></section>
+<section class="row"><h2>It could act</h2><div><ul><li>Have the station identify or announce its status</li><li>Link to another node</li><li>Drop one link</li><li>Drop every link</li></ul></div></section>
+<section class="row"><h2>It couldn’t</h2><div><ul><li>Open a shell</li><li>Send commands to Asterisk directly</li><li>Send touch-tones or run macros</li><li>Change the rules it ran under</li><li>Retry a radio command by itself when the reply gets lost</li></ul></div></section>
+<section class="row"><h2>What the server checks</h2><div><p>Before a link or an announcement, the server looks at the node. By default it refuses if the node is busy, or if it can’t tell. Dropping a link is allowed either way.</p><p>The check happens before the command goes out. It can’t promise that nobody keys up a moment later.</p></div></section>
+<section class="row"><h2>What can reach the air</h2><div><p>Announcements can. So can links, because a linked node carries other people’s audio. Looking things up transmits nothing.</p></div></section>
+<section class="row"><h2>What it asked me first</h2><div><p>Nothing. The software has no step where it stops and asks. I hold the license, so I answer for whatever goes out.</p></div></section>
+<section class="row"><h2>Cutting it off</h2><div><p>An agent’s access is a key. It can also be given one that only looks and can’t act.</p><p>Removing the key and restarting the service stops new requests. It doesn’t undo old ones. A link an agent already made isn’t dropped, and an announcement already under way isn’t cancelled.</p></div></section>
+<section class="row"><h2>The code</h2><div><p><a href="https://github.com/KJ5IRQ/asl3-mcp">asl3-mcp</a> is the list of tools. <a href="https://github.com/KJ5IRQ/asl3-api">asl3-api</a> holds the rules. Touch-tones and macros are off because of what I found while fixing <a href="/notes/identify/">a command that said identify</a>.</p></div></section>
+</SiteLayout>

@@ -1,6 +1,6 @@
 ---
 title: "NetSuite OneWorld"
-summary: "A multi-subsidiary ERP I inherited, learned, and operate at scale."
+summary: "The accounting and operations system I run at work"
 whyItMatters: "The job is not clicking through Setup. It is making the system survive real users."
 status: "active"
 cluster: "business-systems"

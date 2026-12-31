@@ -1,19 +1,14 @@
 ---
 title: "ASL3-MCP"
-summary: "Typed tools that let an AI agent run my AllStarLink node without shelling into it."
+summary: "Nine fixed actions an AI agent can take on an AllStar node, and nothing else"
 whyItMatters: "An agent should not need SSH to key a radio."
 status: "active"
 cluster: "radio"
-updated: 2026-06-04
+updated: 2026-09-20
 publish: true
 privacyReviewed: true
 repo: "https://github.com/KJ5IRQ/asl3-mcp"
 stack: ["Python", "MCP", "FastAPI"]
-image:
-  src: "/images/asl-panel-lead.png"
-  alt: "The ASL Node Panel: node 637050, callsign KJ5IRQ, five keys today, six connected nodes."
-  width: 344
-  height: 258
 order: 2
 ---
 
@@ -23,16 +18,12 @@ A Model Context Protocol server that wraps my asl3-api and exposes an AllStarLin
 tools. An agent can read node state, look up a callsign, send a voice announcement, or connect and
 disconnect nodes, and it never holds Asterisk credentials or shell access to do any of it.
 
-The tools are split by risk tier. Read-only checks are free. Voice announcements are low risk.
-Connect and disconnect require an explicit confirmation flag, and disconnect-all is treated as the
-loaded gun it is. An active-QSO guard blocks control actions while a conversation is in progress,
-so no agent drops a contact mid-sentence.
+There are nine tools. Five look and four act. [What the agent could and couldn’t do](/radio/) has the full list and the limits.
 
 ## Why MCP instead of a skill
 
 I wrote a bespoke agent skill first. It worked, and it only ever worked for me. Model Context
-Protocol is a standard, so any client that speaks it can drive the node: the agents I run now, and
-whatever I move to later. Standards beat one-off integrations.
+Protocol is a standard, so any client that speaks it can drive the node. Standards beat one-off integrations.
 
 ## Links
 

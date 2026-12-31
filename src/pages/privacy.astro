@@ -1,19 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import { site } from '../data/site';
 ---
 
-<BaseLayout
+<SiteLayout
   title={`Privacy · ${site.name}`}
   description="Privacy policy for Hermes Agent, a private single-user application used by the owner of this site to work with his own Google Account."
 >
-  <article class="prose privacy">
-    <header>
-      <p class="label">Privacy</p>
-      <h1>Privacy policy</h1>
-      <p class="meta">Applies to Hermes Agent · Effective 2026-09-18</p>
-    </header>
-
+  <h1>Privacy policy</h1>
+  <p class="now">Applies to Hermes Agent, effective <span class="nb">2026-09-18</span></p>
+  <div class="md">
     <p>
       Hermes Agent is a private, single-user software application. It runs on hardware owned and
       operated by Joshua Ford, the owner of this site, and it is used by him and no one else. It is
@@ -111,19 +107,5 @@ import { site } from '../data/site';
       If this policy changes, the effective date at the top of this page changes with it. The
       current version is always the one published here.
     </p>
-  </article>
-</BaseLayout>
-
-<style>
-  .privacy header {
-    padding-block: var(--space-8) var(--space-2);
-  }
-
-  .privacy {
-    padding-bottom: var(--space-8);
-  }
-
-  .privacy h2 {
-    margin-top: var(--space-7);
-  }
-</style>
+  </div>
+</SiteLayout>

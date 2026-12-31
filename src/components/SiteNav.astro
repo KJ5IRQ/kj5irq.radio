@@ -1,0 +1,19 @@
+---
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const at = home ? '' : '/';
+const onIndex = Astro.url.pathname === '/projects/';
+---
+
+<nav aria-label="Main">
+  {!home && <a href="/" aria-label="KJ5IRQ, home">KJ5IRQ</a>}
+  <a href={`${at}#about`}>About</a>
+  <a href={`${at}#work`}>Work</a>
+  <a href={`${at}#radio`}>Radio</a>
+  <a href="/projects/" aria-current={onIndex ? 'page' : undefined}>Projects</a>
+  <a href="#contact">Contact</a>
+  <time id="clock"></time>
+  <button id="lights" type="button" hidden></button>
+</nav>

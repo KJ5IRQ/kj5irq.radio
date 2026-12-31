@@ -1,35 +1,32 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import CaseStudyHeader from '../../components/CaseStudyHeader.astro';
-import ArchiveBanner from '../../components/ArchiveBanner.astro';
-import { site } from '../../data/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Facts from '../../components/Facts.astro';
+import { iso } from '../../data/entries';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => data.caseStudy);
-  return projects.map((project) => ({
-    params: { slug: project.id },
-    props: { project },
-  }));
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
+const { title, summary, status, updated, stack, repo } = project.data;
 const { Content } = await render(project);
+
+const facts = [
+  { label: 'Status', value: status[0].toUpperCase() + status.slice(1) },
+  { label: 'Updated', value: iso(updated) },
+  ...(stack ? [{ label: 'Built with', value: stack.join(', ') }] : []),
+  ...(repo ? [{ label: 'Code', value: repo.replace('https://github.com/', ''), href: repo }] : []),
+];
 ---
 
-<BaseLayout title={`${project.data.title} · ${site.name}`} description={project.data.summary}>
+<SiteLayout title={`${title}, KJ5IRQ`} description={`${summary}.`}>
   <article>
-    <CaseStudyHeader project={project} />
-    {project.data.status === 'archived' && <ArchiveBanner />}
-    <div class="prose prose-numbered">
-      <Content />
-    </div>
-    <p class="back-link"><a href="/projects/">← All projects</a></p>
+    <h1>{title}</h1>
+    <p class="lede">{summary}.</p>
+    <Facts facts={facts} class="facts" />
+    <div class="md"><Content /></div>
+    <p class="back"><a href="/projects/">All projects</a></p>
   </article>
-</BaseLayout>
-
-<style>
-  .back-link {
-    margin-block: var(--space-8);
-  }
-</style>
+</SiteLayout>
