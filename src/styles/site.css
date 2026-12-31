@@ -2,11 +2,13 @@
 @font-face{font-family:Chelt;src:url(/fonts/LibreCheltenham-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Schola;src:url(/fonts/schola-regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Schola;src:url(/fonts/schola-italic.woff2) format("woff2");font-style:italic;font-display:swap}
-:root{color-scheme:light dark;
-  --paper:light-dark(#fcfcfb,#141413);--ink:light-dark(#131312,#ebe9e4);--grey:light-dark(#5b5a56,#a5a29a);--maroon:light-dark(#7d1d36,#d98495);
+/* Colours are set outright for each mode, not through light-dark(), so a
+   browser or a frame that forces its own colour scheme can't undo the button. */
+:root{color-scheme:light;--paper:#fcfcfb;--ink:#131312;--grey:#5b5a56;--maroon:#7d1d36;
   --side:clamp(20px,5.2vw,88px);--edge:max(var(--side),calc(50% - 840px));--gap:clamp(60px,7.5vw,116px)}
-:root[data-mode=day]{color-scheme:light}
-:root[data-mode=night]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#141413;--ink:#ebe9e4;--grey:#a5a29a;--maroon:#d98495}}
+:root[data-mode=day]{color-scheme:light;--paper:#fcfcfb;--ink:#131312;--grey:#5b5a56;--maroon:#7d1d36}
+:root[data-mode=night]{color-scheme:dark;--paper:#141413;--ink:#ebe9e4;--grey:#a5a29a;--maroon:#d98495}
 
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
