@@ -1,6 +1,6 @@
 ---
 title: "WxBot"
-summary: "A Discord weather bot for my corner of Texas, fed by the National Weather Service."
+summary: "Posts National Weather Service data to a Discord channel"
 whyItMatters: "Texas weather changes by the hour. Now it says so in the channel people are already in."
 status: "active"
 cluster: "utilities"

@@ -1,6 +1,6 @@
 ---
 title: "The homelab"
-summary: "A Proxmox box in a Texas closet running the boring, useful stuff."
+summary: "Where experiments break instead of anywhere that matters"
 whyItMatters: "Experiments break here instead of anywhere that matters."
 status: "active"
 cluster: "homelab"

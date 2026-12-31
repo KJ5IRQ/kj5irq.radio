@@ -79,4 +79,25 @@ const writing = defineCollection({
     .strict(),
 });
 
-export const collections = { projects, writing };
+// The Skyrim journal. `sample: true` marks text that only shows how the page is
+// laid out: it appears in dev and in draft builds, and never on the live site.
+const journal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
+  schema: z
+    .object({
+      sample: z.boolean().default(false),
+      // The real day it was played, which sets the order.
+      played: z.coerce.date(),
+      // The date in the game, as the game writes it.
+      date: z.string(),
+      year: z.string(),
+      route: z.array(z.object({ place: z.string(), wrong: z.boolean().default(false) })).optional(),
+      broughtHome: z.string().optional(),
+      killedBy: z.string().optional(),
+      publish: z.literal(true),
+      privacyReviewed: z.literal(true),
+    })
+    .strict(),
+});
+
+export const collections = { projects, writing, journal };

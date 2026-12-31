@@ -1,13 +1,13 @@
 export const site = {
-  name: 'Joshua Ford',
+  name: 'Joshua W. Ford',
   callsign: 'KJ5IRQ',
   location: 'Texas',
   email: 'kj5irq@gmail.com',
   url: 'https://kj5irq.radio',
-  defaultTitle: 'Joshua Ford · systems, radio, automation (KJ5IRQ)',
+  defaultTitle: 'KJ5IRQ, Joshua W. Ford',
   defaultDescription:
-    'Joshua Ford (KJ5IRQ) builds and runs systems in Texas: NetSuite administration at the director level, an AllStarLink node with its own API and MCP server, a homelab, and practical AI tooling.',
-  github: 'https://github.com/kj5irq',
+    'Joshua W. Ford, KJ5IRQ, in Texas. NetSuite and business systems by day, amateur radio and AI agents after hours.',
+  github: 'https://github.com/KJ5IRQ',
   linkedin: 'https://www.linkedin.com/in/kj5irq',
   qrz: 'https://www.qrz.com/db/KJ5IRQ',
   /* Live weather, served by our own Worker on its own subdomain. Not the apex:

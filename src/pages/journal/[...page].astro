@@ -1,0 +1,68 @@
+---
+import { render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Facts from '../../components/Facts.astro';
+import { character, getJournal } from '../../data/journal';
+import { showSamples } from '../../data/draft';
+
+/* With no real entry there is no page, so an empty journal is never live. */
+export async function getStaticPaths() {
+  const entries = await getJournal();
+  return entries.length > 0 ? [{ params: { page: undefined } }] : [];
+}
+
+const entries = await Promise.all(
+  (await getJournal()).map(async (e) => ({ ...e.data, Content: (await render(e)).Content })),
+);
+const sheet = character
+  .filter((c) => c.value || showSamples)
+  .map((c) => ({ label: c.label, value: c.value || 'Yours to fill in' }));
+const sheetIsSample = character.some((c) => !c.value) && showSamples;
+---
+
+<SiteLayout
+  title="The Skyrim journal, KJ5IRQ"
+  description="Joshua W. Ford’s journal from Skyrim: where I went, what I found, and what tried to kill me."
+>
+  <h1>The Skyrim journal</h1>
+  <p class="now">After hours</p>
+  <p class="lede">Where I went, what I found, and what tried to kill me.</p>
+  {
+    sheet.length > 0 && (
+      <section class="row" data-sample={sheetIsSample ? '' : undefined}>
+        <h2>The character</h2>
+        <div>
+          <Facts facts={sheet} />
+        </div>
+      </section>
+    )
+  }
+  {
+    entries.map(({ Content, ...e }) => {
+      const result = [
+        ...(e.broughtHome ? [{ label: 'Brought home', value: e.broughtHome }] : []),
+        ...(e.killedBy ? [{ label: 'Killed by', value: e.killedBy }] : []),
+      ];
+      return (
+        <article class="row entry" data-sample={e.sample ? '' : undefined}>
+          <div>
+            <h2>{e.date}</h2>
+            <p>{e.year}</p>
+          </div>
+          <div>
+            {e.sample && <p class="sample">Sample entry, to show the layout</p>}
+            {e.route && (
+              <ol class="route" aria-label="Route">
+                {e.route.map((r) => (
+                  <li class:list={[r.wrong && 'bad']}>{r.place}</li>
+                ))}
+              </ol>
+            )}
+            <div class="story"><Content /></div>
+            {result.length > 0 && <Facts facts={result} />}
+          </div>
+        </article>
+      );
+    })
+  }
+</SiteLayout>

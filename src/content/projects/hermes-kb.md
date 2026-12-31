@@ -1,8 +1,8 @@
 ---
 title: "hermes-kb"
-summary: "200 pages of Hermes Agent docs in one SQLite file. Searchable offline."
+summary: "A 200-page manual for an AI agent, searchable with no internet"
 whyItMatters: "Agents shouldn't need the internet to read their own manual."
-status: "stable"
+status: "archived"
 cluster: "ai-tooling"
 updated: 2026-05-28
 publish: true
@@ -41,9 +41,9 @@ A build script crawls the docs and writes them into SQLite with an FTS5 index. A
 
 It knows exactly what was crawled and nothing newer; freshness is a manual rebuild away. Search is lexical FTS5, not embeddings, which turns out to be plenty for documentation lookups and keeps the whole thing dependency-free.
 
-## Status and next
+## Status
 
-Stable and in regular use. It feeds a private agent setup I run at home; that part is not published.
+Archived. The code is still on GitHub, but I no longer maintain it.
 
 ## Links
 

@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "predev": "node scripts/fetch-weather.mjs",
-    "build": "node scripts/fetch-weather.mjs && astro build && node scripts/privacy-grep.mjs && node scripts/check-links.mjs",
+    "build": "astro build && node scripts/privacy-grep.mjs && node scripts/check-samples.mjs && node scripts/check-links.mjs",
+    "build:draft": "DRAFT=1 npm run build",
     "test:wx": "node cloudflare/wx/test.mjs",
     "check": "astro check",
     "preview": "astro preview",

@@ -31,6 +31,13 @@ export default defineConfig({
         !page.includes('/dev/') && (hasPublishedWriting || !page.includes('/writing/')),
     }),
   ],
+  // Pages from the last design that are now part of the home page. The old
+  // addresses keep working.
+  redirects: {
+    '/about': '/#about',
+    '/talks': '/#recordings',
+    '/colophon': '/#colophon',
+  },
   prefetch: true,
   // The dev toolbar floats over the bottom of the viewport, which is exactly
   // where the footer mark sits during design review. It is a dev aid, not part
