@@ -48,7 +48,7 @@ const station = [
 <p class="q">Why don’t these things already talk to each other?</p></div><Image src={joshua} alt="Joshua W. Ford" widths={[448, 672, 896]} sizes="(max-width: 700px) 100vw, 37vw" quality={82} loading="eager" fetchpriority="high" /></header>
 <main id="main" tabindex="-1">
 <section class="be" id="bench"><div><h2>On the bench</h2><p>{benchDate}</p></div><ul>
-{onBench.map((b) => <li><p class="now">{b.state}</p><h3><a href={b.href}>{b.title}</a></h3><p>{b.text}</p></li>)}</ul></section>
+{onBench.map((b) => <li><p class="now">{b.state}</p><h3>{b.href ? <a href={b.href}>{b.title}</a> : b.title}</h3><p>{b.text}</p></li>)}</ul></section>
 
 <article class="f" id="work"><div class="fc"><div class="fw"><h2>Following it upstream</h2>
 <WorkDrawing />
